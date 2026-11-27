@@ -1,0 +1,8 @@
+{
+  "name": "Perpustakaan Digital",
+  "description": "Sistem katalog buku, sirkulasi peminjaman, manajemen anggota, dan asisten pencarian katalog berbasis AI untuk perpustakaan sekolah.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
