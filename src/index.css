@@ -6,10 +6,29 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
+:root {
+  --surface-canvas: #F7F8F3;
+  --surface-elevated: #FCFDF9;
+  --surface-container-low: #F0F3EB;
+  --surface-container: #E6ECE0;
+  --surface-container-high: #DCE5D4;
+  --primary: #3A5A40;
+  --primary-hover: #2E4933;
+  --primary-container: #CFE1CF;
+  --on-primary-container: #1B3120;
+  --tertiary: #8A5A44;
+  --text-main: #1C211C;
+  --text-muted: #556055;
+  --border-subtle: #DDE4D7;
+  --spring-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    background-color: var(--surface-canvas);
+    color: var(--text-main);
   }
 
   h1, h2, .font-editorial {
@@ -21,9 +40,94 @@
   font-variant-numeric: tabular-nums;
 }
 
+@keyframes m3-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes m3-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes m3-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.m3-view-enter {
+  animation: m3-fade-up 240ms var(--spring-ease) both;
+}
+
+.m3-modal-backdrop {
+  animation: m3-backdrop-in 180ms ease-out both;
+}
+
+.m3-modal-panel {
+  animation: m3-modal-in 240ms var(--spring-ease) both;
+}
+
+.m3-spring {
+  transition-timing-function: var(--spring-ease);
+  transition-duration: 200ms;
+}
+
+.m3-press {
+  transition:
+    transform 180ms var(--spring-ease),
+    background-color 180ms var(--spring-ease),
+    border-color 180ms var(--spring-ease),
+    color 180ms var(--spring-ease);
+}
+
+.m3-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.m3-card {
+  transition:
+    transform 220ms var(--spring-ease),
+    background-color 220ms var(--spring-ease),
+    border-color 220ms var(--spring-ease);
+}
+
+.m3-card:hover {
+  transform: translateY(-4px);
+}
+
+.m3-card:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .m3-view-enter,
+  .m3-modal-backdrop,
+  .m3-modal-panel {
+    animation: none !important;
+  }
+  .m3-card:hover,
+  .m3-card:active,
+  .m3-press:active:not(:disabled) {
+    transform: none !important;
   }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

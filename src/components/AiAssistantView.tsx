@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { AlertCircle, CheckCircle2, Clock, Search, Sparkles } from 'lucide-react';
+import { AlertCircle, ArrowUpRight, CheckCircle2, Clock, Search, Sparkles } from 'lucide-react';
 import { ApiError, api } from '../lib/api';
 import { getCoverImage } from '../lib/covers';
 import type { AiSearchResponse } from '../types';
@@ -63,16 +63,16 @@ export function AiAssistantView({
   }
 
   return (
-    <div className="max-w-5xl mx-auto space-y-8">
-      <div className="bg-white border border-[#E5E0D8] rounded-xl p-6 sm:p-8 space-y-5">
+    <div className="max-w-5xl mx-auto space-y-8 m3-view-enter">
+      <div className="bg-[#F0F3EB] border border-[#DDE4D7] rounded-3xl p-6 sm:p-8 space-y-5">
         <div className="space-y-2">
-          <p className="text-xs uppercase tracking-widest text-[#78716C] font-medium">
+          <p className="text-xs uppercase tracking-widest text-[#556055] font-medium">
             Pencarian Bahasa Alami · Terverifikasi Katalog
           </p>
-          <h1 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#1C1917]">
+          <h1 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#1C211C]">
             Asisten Pencarian Koleksi
           </h1>
-          <p className="text-sm text-[#57534E] leading-relaxed max-w-2xl">
+          <p className="text-sm text-[#556055] leading-relaxed max-w-2xl">
             Jelaskan topik atau kebutuhan bacaan Anda dalam bahasa sehari-hari. Asisten AI menerjemahkan
             permintaan menjadi filter terstruktur, lalu seluruh daftar buku dan ketersediaan stok diambil
             langsung dari database katalog resmi.
@@ -86,12 +86,12 @@ export function AiAssistantView({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Contoh: Saya cari buku tentang sejarah pelayaran yang masih tersedia..."
             aria-label="Pertanyaan pencarian untuk Asisten AI"
-            className="flex-1 px-4 py-3 text-sm bg-[#FBF9F5] border border-[#D6CEBE] rounded-lg text-[#1C1917] placeholder:text-[#78716C] focus:outline-none focus:border-[#1E3A8A] focus:ring-1 focus:ring-[#1E3A8A]"
+            className="flex-1 px-4 py-3.5 text-sm bg-[#FCFDF9] border border-[#DDE4D7] rounded-2xl text-[#1C211C] placeholder:text-[#556055]/80 focus:outline-none focus:border-[#3A5A40] focus:ring-2 focus:ring-[#3A5A40]/15 transition-all"
           />
           <button
             type="submit"
             disabled={loading || query.trim().length < 2}
-            className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-white bg-[#1E3A8A] rounded-lg hover:bg-[#172E6E] disabled:opacity-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-medium text-white bg-[#3A5A40] rounded-2xl hover:bg-[#2E4933] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer m3-press"
           >
             <Sparkles className="w-4 h-4" />
             {loading ? 'Menganalisis...' : 'Cari dengan AI'}
@@ -99,7 +99,7 @@ export function AiAssistantView({
         </form>
 
         <div className="space-y-2 pt-1">
-          <span className="text-xs text-[#78716C] block">Contoh pertanyaan pencarian:</span>
+          <span className="text-xs text-[#556055] block">Contoh pertanyaan pencarian:</span>
           <div className="flex flex-wrap gap-2">
             {EXAMPLE_PROMPTS.map((sample) => (
               <button
@@ -109,7 +109,7 @@ export function AiAssistantView({
                   setQuery(sample);
                   runAiSearch(sample);
                 }}
-                className="px-3 py-1.5 text-xs text-[#292524] bg-[#FBF9F5] border border-[#E5E0D8] rounded-md hover:border-[#1E3A8A]/50 transition-colors cursor-pointer text-left"
+                className="px-3.5 py-2 text-xs text-[#1C211C] bg-[#FCFDF9] border border-[#DDE4D7] rounded-2xl hover:bg-[#CFE1CF] hover:text-[#1B3120] hover:border-[#B9C8B6] cursor-pointer text-left m3-press"
               >
                 {sample}
               </button>
@@ -120,19 +120,19 @@ export function AiAssistantView({
 
       {/* Error + Graceful Standard Search Fallback */}
       {errorMsg && (
-        <div className="bg-white border border-[#E5E0D8] rounded-xl p-6 space-y-4">
+        <div className="bg-[#FCFDF9] border border-[#DDE4D7] rounded-3xl p-6 space-y-4 m3-view-enter">
           <div className="flex items-start gap-3">
-            <AlertCircle className="w-5 h-5 text-[#B45309] shrink-0 mt-0.5" />
+            <AlertCircle className="w-5 h-5 text-[#8A5A44] shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <h2 className="text-sm font-semibold text-[#1C1917]">Layanan AI Sedang Tidak Tersedia</h2>
-              <p className="text-sm text-[#57534E]">{errorMsg}</p>
+              <h2 className="text-sm font-semibold text-[#1C211C]">Layanan AI Sedang Tidak Tersedia</h2>
+              <p className="text-sm text-[#556055]">{errorMsg}</p>
             </div>
           </div>
           {fallbackQuery && (
             <button
               type="button"
               onClick={() => onFallbackToStandardSearch(fallbackQuery)}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-[#1E3A8A] rounded-lg hover:bg-[#172E6E] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium text-white bg-[#3A5A40] rounded-2xl hover:bg-[#2E4933] cursor-pointer m3-press"
             >
               <Search className="w-3.5 h-3.5" />
               Lanjutkan dengan Pencarian Katalog Biasa
@@ -143,43 +143,43 @@ export function AiAssistantView({
 
       {/* Interpreted Filter + Verified Results */}
       {response && (
-        <div className="space-y-6">
-          <div className="bg-white border border-[#E5E0D8] rounded-xl p-5 space-y-3">
+        <div className="space-y-6 m3-view-enter">
+          <div className="bg-[#E6ECE0] border border-[#DDE4D7] rounded-3xl p-6 space-y-3">
             <div className="flex items-center justify-between gap-4 flex-wrap">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#1E3A8A]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#1B3120]">
                 Interpretasi Filter Katalog
               </span>
-              <span className="text-xs text-[#14532D] inline-flex items-center gap-1 font-medium">
+              <span className="text-xs text-[#3A5A40] inline-flex items-center gap-1.5 font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 Terverifikasi Backend ({response.results.length} judul ditemukan)
               </span>
             </div>
-            <p className="text-sm text-[#292524]">{response.interpretedFilters.explanation}</p>
-            <div className="flex flex-wrap items-center gap-3 text-xs text-[#57534E] pt-2 border-t border-[#E5E0D8]">
+            <p className="text-sm text-[#1C211C]">{response.interpretedFilters.explanation}</p>
+            <div className="flex flex-wrap items-center gap-3 text-xs text-[#556055] pt-2 border-t border-[#D2DCCB]">
               <span>
                 Kata kunci:{' '}
-                <strong className="text-[#1C1917]">
+                <strong className="text-[#1C211C]">
                   {response.interpretedFilters.keywords || 'Semua'}
                 </strong>
               </span>
               <span aria-hidden="true">·</span>
               <span>
                 Kategori:{' '}
-                <strong className="text-[#1C1917]">
+                <strong className="text-[#1C211C]">
                   {response.interpretedFilters.categoryName ?? 'Semua Kategori'}
                 </strong>
               </span>
               <span aria-hidden="true">·</span>
               <span>
                 Ketersediaan:{' '}
-                <strong className="text-[#1C1917]">
+                <strong className="text-[#1C211C]">
                   {response.interpretedFilters.onlyAvailable ? 'Hanya Tersedia' : 'Semua Status'}
                 </strong>
               </span>
               <span aria-hidden="true">·</span>
               <span>
                 Urutan:{' '}
-                <strong className="text-[#1C1917]">
+                <strong className="text-[#1C211C]">
                   {SORT_LABELS[response.interpretedFilters.sortBy] ?? 'Terpopuler'}
                 </strong>
               </span>
@@ -187,14 +187,14 @@ export function AiAssistantView({
           </div>
 
           {response.results.length === 0 ? (
-            <div className="bg-white border border-[#E5E0D8] rounded-xl p-10 text-center space-y-3">
-              <p className="text-sm text-[#57534E]">
+            <div className="bg-[#F0F3EB] border border-[#DDE4D7] rounded-3xl p-10 text-center space-y-3">
+              <p className="text-sm text-[#556055]">
                 Tidak ditemukan judul di database katalog yang cocok dengan filter tersebut.
               </p>
               <button
                 type="button"
                 onClick={() => onFallbackToStandardSearch(query)}
-                className="px-4 py-2 text-xs font-medium text-[#1E3A8A] border border-[#1E3A8A]/30 rounded-lg hover:bg-[#1E3A8A]/5 transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-medium text-[#1B3120] bg-[#CFE1CF] rounded-2xl hover:bg-[#C1D8C1] cursor-pointer m3-press"
               >
                 Buka Pencarian Katalog Lengkap
               </button>
@@ -205,30 +205,33 @@ export function AiAssistantView({
                 <article
                   key={book.id}
                   onClick={() => onSelectBook(book.id)}
-                  className="bg-white border border-[#E5E0D8] rounded-xl overflow-hidden hover:border-[#1E3A8A]/50 transition-colors flex gap-4 p-4 cursor-pointer"
+                  className="group bg-[#FCFDF9] hover:bg-[#F0F3EB] border border-[#DDE4D7] hover:border-[#B9C8B6] rounded-3xl overflow-hidden flex gap-4 p-4 cursor-pointer m3-card"
                 >
                   <img
                     src={getCoverImage(book.coverKey)}
                     alt={`Sampul ${book.title}`}
                     referrerPolicy="no-referrer"
-                    className="w-20 h-28 object-cover rounded-md border border-[#E5E0D8] shrink-0"
+                    className="w-20 h-28 object-cover rounded-2xl border border-[#DDE4D7] shrink-0 transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                   <div className="flex flex-col justify-between min-w-0 flex-1">
                     <div>
-                      <p className="text-xs text-[#78716C] truncate">{book.categoryName}</p>
-                      <h3 className="font-editorial text-base font-semibold text-[#1C1917] leading-snug mt-0.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-xs text-[#556055] truncate">{book.categoryName}</p>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[#556055] opacity-0 group-hover:opacity-100 group-hover:text-[#3A5A40] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
+                      </div>
+                      <h3 className="font-editorial text-base font-semibold text-[#1C211C] group-hover:text-[#3A5A40] leading-snug mt-0.5 transition-colors">
                         {book.title}
                       </h3>
-                      <p className="text-xs text-[#57534E] mt-0.5">{book.author}</p>
+                      <p className="text-xs text-[#556055] mt-0.5">{book.author}</p>
                     </div>
                     <div className="pt-2 flex items-center justify-between text-xs">
                       {book.availableCopies > 0 ? (
-                        <span className="inline-flex items-center gap-1 text-[#14532D] font-medium tabular-nums">
+                        <span className="inline-flex items-center gap-1 text-[#3A5A40] font-medium tabular-nums">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           Tersedia ({book.availableCopies}/{book.totalCopies})
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-[#B45309] font-medium tabular-nums">
+                        <span className="inline-flex items-center gap-1 text-[#8A5A44] font-medium tabular-nums">
                           <Clock className="w-3.5 h-3.5" />
                           Dipinjam
                         </span>

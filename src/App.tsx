@@ -58,7 +58,7 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FBF9F5] text-[#1C1917]">
+    <div className="min-h-screen flex flex-col bg-[#F7F8F3] text-[#1C211C]">
       <Header
         activeView={activeView}
         onNavigate={setActiveView}
@@ -105,8 +105,8 @@ export function App() {
         )}
       </main>
 
-      <footer className="border-t border-[#E5E0D8] py-6 px-4 sm:px-6 lg:px-8 mt-12">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#78716C]">
+      <footer className="border-t border-[#DDE4D7] py-6 px-4 sm:px-6 lg:px-8 mt-12">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#556055]">
           <span>Perpustakaan Digital Sekolah · Prototipe MVP Katalog &amp; Sirkulasi</span>
           <span>Data contoh digunakan untuk pengujian sistem</span>
         </div>
