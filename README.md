@@ -80,4 +80,4 @@ Stack teknologi, lokasi hosting, kebijakan peminjaman, lisensi, dan mekanisme lo
 
 ## Lisensi
 
-Belum ditentukan. Lisensi perlu diputuskan setelah kepemilikan dan izin penggunaan kode untuk proyek sekolah dikonfirmasi.
+Belum ditentukan. Lisensi perlu diputuskan setelah kepemilikan dan izin penggunaan kode untuk proyek sekolah dikonfirmasi..
