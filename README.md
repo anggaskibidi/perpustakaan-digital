@@ -68,7 +68,7 @@ tests/                 # Strategi dan pengujian lintas komponen
   ISSUE_TEMPLATE/      # Template issue
 ```
 
-Folder yang belum berisi implementasi hanya berfungsi sebagai tempat kerja awal; teknologi final belum diputuskan.
+Folder yang belum berisi implementasi hanya berfungsi sebagai tempat kerja awal; teknologi final belum diputuskan..
 
 ## Mulai berkontribusi
 
